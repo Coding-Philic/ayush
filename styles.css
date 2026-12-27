@@ -852,13 +852,6 @@ body {
   opacity: 0.85;
 }
 
-.contact-address {
-  font-family: 'Dancing Script', 'Caveat', cursive;
-  font-size: 0.95rem;
-  color: var(--ink-muted);
-  margin: 0;
-}
-
 .contact-heart {
   width: 28px;
   height: auto;
