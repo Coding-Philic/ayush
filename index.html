@@ -1,682 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayush Verma — Royal Pen Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Dancing+Script:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0a05">
+  <title>Ayush Verma — BBA &amp; Management Portfolio</title>
+  <meta name="description" content="Ayush Verma — BBA student at Khwaja Moinuddin Chishti Language University. Hardworking, adaptable, and seeking management and growth opportunities.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/inter-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/portrait.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Subtle paper grain overlay -->
-  <div class="paper-grain" aria-hidden="true"></div>
-
-  <!-- Fixed Top Navigation (fades in after intro calligraphy completes) -->
-  <header class="site-header" id="siteHeader">
-    <a href="#hero" class="brand">ayush</a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#process">Academics</a>
-      <a href="#work">Projects</a>
-      <a href="#contact">Contact</a>
+  <div id="intro" aria-hidden="true">
+    <div class="progress"><span>0</span><sup>%</sup></div>
+    <div class="slogan"><span>Every</span> <span>effort</span> <span>drives</span> <span>real</span> <span>growth</span></div>
+    <div class="line"></div>
+  </div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <header>
+    <a class="logo" href="#home"><img src="assets/mark.svg" width="21" height="22" alt="">AYUSH.V</a>
+    <nav id="menu" aria-label="Main">
+      <a href="#work">Projects</a><a href="#about">About</a><a href="#services">Academics</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>
-    <a href="#contact" class="pill-btn pill-btn--dark nav-cta">Let's talk ↗</a>
+    <a class="talk" href="#contact">Let's talk</a>
+    <button class="hamburger" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
   </header>
-
-  <!-- Main Document Flow -->
-  <main class="page-wrapper" id="pageWrapper">
-    <!-- Continuous SVG Ink Thread Layer spanning the entire page -->
-    <svg
-      class="ink-thread-svg"
-      id="inkThreadSvg"
-      aria-hidden="true"
-      preserveAspectRatio="none"
-    >
-      <path
-        id="inkThreadPath"
-        class="ink-thread-path"
-        fill="none"
-        stroke="#22201d"
-        stroke-width="1.35"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-    </svg>
-
-    <!-- Interactive Freehand Drawing Canvas in Hero -->
-    <canvas id="heroDrawCanvas" class="hero-draw-canvas" aria-hidden="true"></canvas>
-
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="section hero" id="hero">
-      <div class="hero-inner">
-        <p class="hero-kicker">hi, i'm ayush verma</p>
-
-        <!-- Calligraphic "portfolio" + underline flourish SVG -->
-        <div class="hero-calligraphy-wrap" id="heroCalligraphyWrap">
-          <svg
-            id="heroCalligraphySvg"
-            class="hero-calligraphy-svg"
-            viewBox="0 0 820 260"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="portfolio"
-          >
-            <!-- Single continuous cursive stroke for "portfolio" (no M jumps) -->
-            <path
-              id="calligraphyWordPath"
-              d="M 48 195
-                 C 68 170, 92 125, 108 82
-                 C 116 60, 104 135, 92 222
-                 C 88 242, 95 190, 114 140
-                 C 130 102, 162 104, 164 134
-                 C 166 164, 130 176, 110 162
-                 C 136 168, 174 152, 196 122
-                 C 214 98, 244 102, 244 134
-                 C 244 166, 208 176, 194 150
-                 C 182 128, 204 102, 232 108
-                 C 254 114, 266 144, 278 134
-                 C 294 120, 304 98, 314 102
-                 C 324 106, 316 146, 326 158
-                 C 338 170, 362 146, 378 108
-                 C 394 70, 404 42, 398 42
-                 C 390 42, 374 105, 376 146
-                 C 378 172, 394 166, 406 132
-                 C 414 108, 370 98, 360 98
-                 C 378 96, 412 94, 424 108
-                 C 432 118, 414 148, 418 144
-                 C 442 114, 468 52, 462 44
-                 C 454 36, 434 112, 430 186
-                 C 426 236, 418 248, 414 230
-                 C 410 206, 432 152, 462 126
-                 C 484 106, 514 110, 514 138
-                 C 514 164, 484 172, 470 152
-                 C 456 132, 476 106, 504 112
-                 C 528 116, 546 148, 566 122
-                 C 584 98, 606 52, 600 44
-                 C 592 38, 570 108, 574 148
-                 C 578 172, 598 168, 616 140
-                 C 628 122, 636 108, 638 108
-                 C 640 108, 632 144, 642 158
-                 C 652 170, 672 150, 686 124
-                 C 702 98, 734 102, 736 136
-                 C 738 166, 704 176, 688 152
-                 C 674 130, 696 102, 726 110
-                 C 748 116, 756 136, 772 134"
-              stroke="#17309e"
-              stroke-width="6.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <!-- Dot over the "i" -->
-            <path
-              id="calligraphyDotPath"
-              d="M 642 78 C 643 75, 646 75, 646 78 C 646 81, 642 81, 642 78 Z"
-              stroke="#17309e"
-              stroke-width="5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              fill="#17309e"
-            />
-            <!-- Sweeping flourish underline from right "o" back under to left of "p" -->
-            <path
-              id="calligraphyUnderlinePath"
-              d="M 772 134
-                 C 788 148, 760 198, 650 205
-                 C 490 214, 240 208, 86 208
-                 C 58 208, 42 204, 34 200"
-              stroke="#17309e"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+  <main>
+    <section class="hero" id="home">
+      <div class="stage">
+        <div id="panels" aria-hidden="true"></div>
+        <div class="copy">
+          <p class="eyebrow">BBA Student <b>|</b> Management Aspirant</p>
+          <h1>Ayush V</h1>
+          <p class="role">Pursuing BBA <b>/</b> Open to Opportunities</p>
+          <p class="tagline">Hardworking, honest, and ready to grow in management or any field.</p>
+          <div class="actions"><a class="primary" href="#work">View my projects <i aria-hidden="true">↗</i></a><a href="#contact">Get in touch</a></div>
         </div>
+      </div>
+      <a class="scroll" href="#numbers"><i></i>Scroll</a>
+    </section>
 
-        <div class="hero-reveal" id="heroReveal">
-          <h1 class="hero-headline">
-            Ready to grow, <em>lead</em> &amp; deliver.
-          </h1>
-          <p class="hero-sub">
-            Pursuing BBA at Khwaja Moinuddin Chishti Language University.
-            Hardworking, adaptable, and eager to grow in management or any field.
-          </p>
-          <div class="hero-actions">
-            <a href="#work" class="pill-btn pill-btn--dark">See my projects</a>
-            <a href="#contact" class="pill-btn pill-btn--outline">Let's talk ↗</a>
-          </div>
-          <p class="hero-hint">
-            psst... draw anywhere up here, then scroll. the pen keeps going ✎
-          </p>
-        </div>
+    <section id="numbers" class="block appear" aria-label="Profile in numbers">
+      <p class="eyebrow">At a glance</p>
+      <div class="stats glass">
+        <div><strong data-count="8">8</strong><small>Core skills &amp; strengths</small></div>
+        <div><strong data-count="3">3</strong><small>Academic milestones</small></div>
+        <div><strong data-count="9">9</strong><small>BBA projects &amp; studies</small></div>
       </div>
     </section>
 
-    <!-- ==================== ABOUT SECTION ==================== -->
-    <section class="section about" id="about" data-ink-section="about">
-      <div class="section-inner about-inner">
-        <span class="eyebrow" data-anchor="about-eyebrow">ABOUT ME</span>
-
-        <!-- Handwritten heading drawn character-by-character by the pen -->
-        <div class="handwrite-block" data-handwrite="about">
-          <svg
-            class="hw-svg hw-svg--display"
-            data-hw-text="Hardworking, curious,|ready to grow and|contribute."
-            data-hw-font="'Alex Brush', 'Dancing Script', cursive"
-            data-hw-size="56"
-            data-hw-line="66"
-            data-hw-color="#17309e"
-            data-hw-align="left"
-            aria-label="Hardworking, curious, ready to grow and contribute."
-          ></svg>
+    <section id="work" aria-label="Selected projects">
+      <div class="pin">
+        <div class="work-heading">
+          <p class="eyebrow">Academic &amp; BBA work</p>
+          <h2>Projects.</h2>
+          <button class="skip">Skip to project grid</button>
         </div>
-
-        <div class="handwrite-body" data-handwrite="about-body">
-          <svg
-            class="hw-svg hw-svg--body"
-            data-hw-text="I'm Ayush Verma, an honest and dependable BBA student.|Good timekeeper, friendly team player, and strong listener.|Aiming to grow in management while staying open to|opportunities in any field. Fluent in English &amp; Hindi."
-            data-hw-font="'Dancing Script', 'Caveat', cursive"
-            data-hw-size="23"
-            data-hw-line="34"
-            data-hw-color="#5c574f"
-            data-hw-align="left"
-            aria-label="I'm Ayush Verma, an honest and dependable BBA student. Good timekeeper, friendly team player, and strong listener. Aiming to grow in management while staying open to opportunities in any field. Fluent in English and Hindi."
-          ></svg>
-        </div>
-
-        <div class="skill-pills" data-anchor="about-pills">
-          <span class="skill-pill">Management</span>
-          <span class="skill-pill">Teamwork</span>
-          <span class="skill-pill">Time Management</span>
-          <span class="skill-pill">Problem Solving</span>
-          <span class="skill-pill">Communication</span>
-          <span class="skill-pill">English &amp; Hindi</span>
-          <span class="skill-pill">Adaptability</span>
-        </div>
+        <div class="gallery"></div>
       </div>
     </section>
 
-    <!-- ==================== ACADEMICS & GOALS SECTION ==================== -->
-    <section class="section process" id="process" data-ink-section="process">
-      <div class="section-inner process-inner">
-        <span class="eyebrow" data-anchor="process-eyebrow">ACADEMICS &amp; GOALS</span>
-
-        <div class="handwrite-block" data-handwrite="process">
-          <svg
-            class="hw-svg hw-svg--display"
-            data-hw-text="Education, foundation,|vision, growth."
-            data-hw-font="'Alex Brush', 'Dancing Script', cursive"
-            data-hw-size="56"
-            data-hw-line="66"
-            data-hw-color="#17309e"
-            data-hw-align="left"
-            aria-label="Education, foundation, vision, growth."
-          ></svg>
+    <section id="about" class="block about">
+      <div class="appear">
+        <p class="eyebrow">Profile &amp; background</p>
+        <h2>About<br>Ayush.</h2>
+        <div class="glass bio">
+          <p>I’m Ayush Verma, a hardworking and honest BBA student at Khwaja Moinuddin Chishti Language University. I am a good timekeeper, friendly, helpful, polite, and always willing to learn new skills.</p>
+          <p>I can work independently in busy settings as well as in a team, and listen effectively when solving problems. My goal is to grow in the management field while staying open to opportunities in any field.</p>
+          <p class="eyebrow">Education &amp; languages</p>
+          <div class="chips"><span>High School · CBSE 2022</span><span>Intermediate · UP 2024</span><span>Pursuing BBA</span><span>English &amp; Hindi</span><span>Management</span></div>
         </div>
-
-        <div class="process-steps">
-          <!-- Step 1: High School (left) -->
-          <article class="process-step process-step--left" data-step="1">
-            <div class="step-header">
-              <svg class="step-circle-svg" viewBox="0 0 52 52" fill="none" data-anchor="step-1">
-                <path
-                  class="step-stroke"
-                  d="M26 4 C39 4, 48 13, 48 26 C48 39, 39 48, 26 48 C13 48, 4 39, 4 26 C4 13, 13 4, 26 4"
-                  stroke="#22201d"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                />
-                <path
-                  class="step-stroke"
-                  d="M23 18 L27 15 V35 M22 35 H31"
-                  stroke="#22201d"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <svg
-                class="hw-svg hw-svg--step"
-                data-hw-text="High School"
-                data-hw-font="'Alex Brush', 'Dancing Script', cursive"
-                data-hw-size="40"
-                data-hw-line="44"
-                data-hw-color="#22201d"
-                data-hw-align="left"
-                aria-label="High School"
-              ></svg>
-            </div>
-            <div class="step-desc-wrap">
-              <svg
-                class="hw-svg hw-svg--step-desc"
-                data-hw-text="St. Gabriel's Convent School|CBSE Board — Completed 2022."
-                data-hw-font="'Dancing Script', 'Caveat', cursive"
-                data-hw-size="20"
-                data-hw-line="28"
-                data-hw-color="#6e685f"
-                data-hw-align="left"
-                aria-label="St. Gabriel's Convent School, CBSE Board — Completed 2022."
-              ></svg>
-            </div>
-            <svg class="step-sketch" viewBox="0 0 110 74" fill="none">
-              <path
-                class="sketch-stroke"
-                d="M12 16 H88 V52 H42 L26 66 V52 H12 Z M26 28 H72 M26 38 H56"
-                stroke="#2b2824"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </article>
-
-          <!-- Step 2: Intermediate (right) -->
-          <article class="process-step process-step--right" data-step="2">
-            <div class="step-header">
-              <svg class="step-circle-svg" viewBox="0 0 52 52" fill="none" data-anchor="step-2">
-                <path
-                  class="step-stroke"
-                  d="M26 4 C39 4, 48 13, 48 26 C48 39, 39 48, 26 48 C13 48, 4 39, 4 26 C4 13, 13 4, 26 4"
-                  stroke="#22201d"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                />
-                <path
-                  class="step-stroke"
-                  d="M20 20 C20 15, 32 15, 32 21 C32 26, 20 30, 20 35 H33"
-                  stroke="#22201d"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <svg
-                class="hw-svg hw-svg--step"
-                data-hw-text="Intermediate"
-                data-hw-font="'Alex Brush', 'Dancing Script', cursive"
-                data-hw-size="40"
-                data-hw-line="44"
-                data-hw-color="#22201d"
-                data-hw-align="left"
-                aria-label="Intermediate"
-              ></svg>
-            </div>
-            <div class="step-desc-wrap">
-              <svg
-                class="hw-svg hw-svg--step-desc"
-                data-hw-text="Bhagwaan Bux Singh Inter College|UP Board — Completed 2024."
-                data-hw-font="'Dancing Script', 'Caveat', cursive"
-                data-hw-size="20"
-                data-hw-line="28"
-                data-hw-color="#6e685f"
-                data-hw-align="left"
-                aria-label="Bhagwaan Bux Singh Inter College, UP Board — Completed 2024."
-              ></svg>
-            </div>
-            <svg class="step-sketch" viewBox="0 0 96 72" fill="none">
-              <path
-                class="sketch-stroke"
-                d="M20 56 L62 14 L74 26 L32 68 L14 70 Z M54 22 L66 34 M26 50 L38 62"
-                stroke="#2b2824"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </article>
-
-          <!-- Step 3: Pursuing BBA (left) -->
-          <article class="process-step process-step--left" data-step="3">
-            <div class="step-header">
-              <svg class="step-circle-svg" viewBox="0 0 52 52" fill="none" data-anchor="step-3">
-                <path
-                  class="step-stroke"
-                  d="M26 4 C39 4, 48 13, 48 26 C48 39, 39 48, 26 48 C13 48, 4 39, 4 26 C4 13, 13 4, 26 4"
-                  stroke="#22201d"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                />
-                <path
-                  class="step-stroke"
-                  d="M20 18 C24 14, 32 16, 31 21 C30 24, 25 25, 25 25 C25 25, 32 26, 32 31 C32 36, 23 37, 20 33"
-                  stroke="#22201d"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <svg
-                class="hw-svg hw-svg--step"
-                data-hw-text="Pursuing BBA"
-                data-hw-font="'Alex Brush', 'Dancing Script', cursive"
-                data-hw-size="40"
-                data-hw-line="44"
-                data-hw-color="#22201d"
-                data-hw-align="left"
-                aria-label="Pursuing BBA"
-              ></svg>
-            </div>
-            <div class="step-desc-wrap">
-              <svg
-                class="hw-svg hw-svg--step-desc"
-                data-hw-text="Khwaja Moinuddin Chishti Language|University — Business Admin."
-                data-hw-font="'Dancing Script', 'Caveat', cursive"
-                data-hw-size="20"
-                data-hw-line="28"
-                data-hw-color="#6e685f"
-                data-hw-align="left"
-                aria-label="Khwaja Moinuddin Chishti Language University — Business Administration."
-              ></svg>
-            </div>
-            <svg class="step-sketch" viewBox="0 0 110 74" fill="none">
-              <path
-                class="sketch-stroke"
-                d="M18 14 H92 V56 H18 Z M10 56 H100 L104 64 H6 Z M42 30 L32 36 L42 42 M68 30 L78 36 L68 42 M58 26 L52 46"
-                stroke="#2b2824"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </article>
-
-          <!-- Step 4: Future Goal (right) -->
-          <article class="process-step process-step--right" data-step="4">
-            <div class="step-header">
-              <svg class="step-circle-svg" viewBox="0 0 52 52" fill="none" data-anchor="step-4">
-                <path
-                  class="step-stroke"
-                  d="M26 4 C39 4, 48 13, 48 26 C48 39, 39 48, 26 48 C13 48, 4 39, 4 26 C4 13, 13 4, 26 4"
-                  stroke="#22201d"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                />
-                <path
-                  class="step-stroke"
-                  d="M29 35 V16 L19 28 H33"
-                  stroke="#22201d"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <svg
-                class="hw-svg hw-svg--step"
-                data-hw-text="Future Goal"
-                data-hw-font="'Alex Brush', 'Dancing Script', cursive"
-                data-hw-size="40"
-                data-hw-line="44"
-                data-hw-color="#22201d"
-                data-hw-align="left"
-                aria-label="Future Goal"
-              ></svg>
-            </div>
-            <div class="step-desc-wrap">
-              <svg
-                class="hw-svg hw-svg--step-desc"
-                data-hw-text="Grow in management &amp; open to|opportunities in any field."
-                data-hw-font="'Dancing Script', 'Caveat', cursive"
-                data-hw-size="20"
-                data-hw-line="28"
-                data-hw-color="#6e685f"
-                data-hw-align="left"
-                aria-label="Grow in management and open to opportunities in any field."
-              ></svg>
-            </div>
-            <svg class="step-sketch" viewBox="0 0 90 88" fill="none">
-              <path
-                class="sketch-stroke"
-                d="M45 10 C58 22, 60 44, 54 60 H36 C30 44, 32 22, 45 10 Z M34 46 L20 60 L34 60 M56 46 L70 60 L56 60 M45 28 A5 5 0 1 0 45 38 A5 5 0 1 0 45 28 M38 66 L34 78 M45 66 V82 M52 66 L56 78"
-                stroke="#2b2824"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </article>
+      </div>
+      <div class="hanger">
+        <div class="swing">
+          <div class="wire"></div>
+          <figure tabindex="0" aria-label="Portrait of Ayush Verma. Drag or use the left and right arrow keys to swing.">
+            <img src="assets/portrait.webp" alt="Portrait of Ayush Verma in a black suit" draggable="false">
+            <figcaption>Ayush Verma<small>BBA Student</small></figcaption>
+          </figure>
         </div>
+        <small>Drag the frame to swing</small>
       </div>
     </section>
 
-    <!-- ==================== BBA PROJECTS SECTION ==================== -->
-    <section class="section work" id="work" data-ink-section="work">
-      <div class="section-inner work-inner">
-        <span class="eyebrow" data-anchor="work-eyebrow">BBA PROJECTS</span>
-
-        <div class="handwrite-block" data-handwrite="work">
-          <svg
-            class="hw-svg hw-svg--display"
-            data-hw-text="Projects I've worked on."
-            data-hw-font="'Alex Brush', 'Dancing Script', cursive"
-            data-hw-size="56"
-            data-hw-line="66"
-            data-hw-color="#17309e"
-            data-hw-align="left"
-            aria-label="Projects I've worked on."
-          ></svg>
-        </div>
-
-        <div class="work-grid" data-anchor="work-grid">
-          <!-- Card 1: Market Research Study -->
-          <article class="work-card" data-tilt="-1.2">
-            <svg class="card-tack-svg" viewBox="0 0 28 24" fill="none" aria-hidden="true">
-              <path class="tack-stroke" d="M4 13 L11 20 L24 4" stroke="#22201d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <div class="work-thumb work-thumb--bba-chart">
-              <div class="bba-bars" aria-hidden="true">
-                <span style="--h:42%"></span>
-                <span style="--h:68%"></span>
-                <span style="--h:55%"></span>
-                <span style="--h:88%"></span>
-                <span style="--h:74%"></span>
-              </div>
-              <small class="thumb-sub">Consumer Survey • 120+ Respondents</small>
-            </div>
-            <div class="work-meta">
-              <h3>Market Research Study</h3>
-              <p>Consumer buying behavior &amp; local retail preference analysis.</p>
-            </div>
-          </article>
-
-          <!-- Card 2: SWOT & Competitor Audit -->
-          <article class="work-card" data-tilt="0.9">
-            <svg class="card-tack-svg" viewBox="0 0 28 24" fill="none" aria-hidden="true">
-              <path class="tack-stroke" d="M4 13 L11 20 L24 4" stroke="#22201d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <div class="work-thumb work-thumb--bba-swot">
-              <div class="swot-grid" aria-hidden="true">
-                <span>S</span><span>W</span><span>O</span><span>T</span>
-              </div>
-            </div>
-            <div class="work-meta">
-              <h3>SWOT &amp; Brand Audit</h3>
-              <p>Strategic evaluation of FMCG positioning &amp; market gaps.</p>
-            </div>
-          </article>
-
-          <!-- Card 3: Campus Event Operations -->
-          <article class="work-card" data-tilt="-0.7">
-            <svg class="card-tack-svg" viewBox="0 0 28 24" fill="none" aria-hidden="true">
-              <path class="tack-stroke" d="M4 13 L11 20 L24 4" stroke="#22201d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <div class="work-thumb work-thumb--bba-ops">
-              <div class="ops-badge">OPS &amp; TEAM</div>
-              <div class="ops-lines" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-            </div>
-            <div class="work-meta">
-              <h3>Campus Event Ops</h3>
-              <p>Budgeting, timeline tracking &amp; team coordination for college events.</p>
-            </div>
-          </article>
-
-          <!-- Card 4: Financial & Sales Sheet -->
-          <article class="work-card" data-tilt="1.1">
-            <svg class="card-tack-svg" viewBox="0 0 28 24" fill="none" aria-hidden="true">
-              <path class="tack-stroke" d="M4 13 L11 20 L24 4" stroke="#22201d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <div class="work-thumb work-thumb--bba-excel">
-              <div class="excel-sheet" aria-hidden="true">
-                <span>Q1</span><span>+18%</span>
-                <span>Q2</span><span>+24%</span>
-                <span>Q3</span><span>+31%</span>
-              </div>
-            </div>
-            <div class="work-meta">
-              <h3>Sales &amp; Margin Tracker</h3>
-              <p>Excel ledger with pivot summaries, expense ratios &amp; projections.</p>
-            </div>
-          </article>
-
-          <!-- Card 5: Startup Business Plan -->
-          <article class="work-card" data-tilt="-0.9">
-            <svg class="card-tack-svg" viewBox="0 0 28 24" fill="none" aria-hidden="true">
-              <path class="tack-stroke" d="M4 13 L11 20 L24 4" stroke="#22201d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <div class="work-thumb work-thumb--bba-pitch">
-              <div class="pitch-card">
-                <strong>GTM Plan</strong>
-                <span>Break-Even &amp; Pricing</span>
-              </div>
-            </div>
-            <div class="work-meta">
-              <h3>Business Pitch Deck</h3>
-              <p>Go-to-market plan, pricing model &amp; revenue forecast.</p>
-            </div>
-          </article>
-
-          <!-- Card 6: HR & Team Motivation -->
-          <article class="work-card" data-tilt="0.8" data-anchor="last-card">
-            <svg class="card-tack-svg" viewBox="0 0 28 24" fill="none" aria-hidden="true">
-              <path class="tack-stroke" d="M4 13 L11 20 L24 4" stroke="#22201d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <div class="work-thumb work-thumb--garden">
-              <div class="garden-grid">
-                <span style="--g:#86efac"></span>
-                <span style="--g:#fde047"></span>
-                <span style="--g:#f9a8d4"></span>
-                <span style="--g:#93c5fd"></span>
-                <span style="--g:#fca5a5"></span>
-                <span style="--g:#c4b5fd"></span>
-              </div>
-            </div>
-            <div class="work-meta">
-              <h3>HR &amp; Team Case Study</h3>
-              <p>Research on workplace communication, leadership &amp; motivation.</p>
-            </div>
-          </article>
-        </div>
-      </div>
+    <section id="services" class="block narrow">
+      <div class="appear"><p class="eyebrow">Education &amp; future goals</p><h2>Academics.</h2></div>
+      <div class="service-list"></div>
     </section>
 
-    <!-- ==================== CONTACT / FOOTER SECTION ==================== -->
-    <section class="section contact" id="contact" data-ink-section="contact">
-      <div class="section-inner contact-inner">
-        <span class="eyebrow" data-anchor="contact-eyebrow">CONTACT</span>
+    <section id="skills" class="block">
+      <div class="appear"><p class="eyebrow">Strengths &amp; focus</p><h2>Core skills.</h2></div>
+      <div class="skills-list"></div>
+      <div class="appear toolkit"><p class="eyebrow">Competencies &amp; tools</p><h2>My toolkit.</h2></div>
+      <div class="marquees"></div>
+    </section>
 
-        <div class="handwrite-block contact-handwrite" data-handwrite="contact">
-          <svg
-            class="hw-svg hw-svg--display hw-svg--center"
-            data-hw-text="Let's connect and|build something|meaningful."
-            data-hw-font="'Alex Brush', 'Dancing Script', cursive"
-            data-hw-size="56"
-            data-hw-line="66"
-            data-hw-color="#17309e"
-            data-hw-align="center"
-            aria-label="Let's connect and build something meaningful."
-          ></svg>
-        </div>
-
-        <div class="contact-cta-wrap" id="contactCtaWrap">
-          <a href="mailto:ayushmanu9580@gmail.com" class="pill-btn pill-btn--dark contact-pill">
-            say hi to ayush ↗
-          </a>
-          <div class="contact-links">
-            <a href="tel:+919580417795">9580417795</a>
-            <a href="mailto:ayushmanu9580@gmail.com">ayushmanu9580@gmail.com</a>
-          </div>
-          <!-- Hand-drawn heart -->
-          <svg class="contact-heart" viewBox="0 0 36 32" fill="none" aria-hidden="true">
-            <path
-              id="contactHeartPath"
-              d="M18 28 C12 22, 4 17, 4 10.5 C4 6.5, 7.5 3.5, 11.5 3.5 C14.5 3.5, 16.8 5.4, 18 7.6 C19.2 5.4, 21.5 3.5, 24.5 3.5 C28.5 3.5, 32 6.5, 32 10.5 C32 17, 24 22, 18 28 Z"
-              stroke="#22201d"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
-      </div>
-
-      <footer class="site-footer">
-        <span>© Ayush Verma — BBA Portfolio</span>
-        <a href="#hero" class="rewind-link">scroll back up. the pen rewinds ↑</a>
-      </footer>
+    <section id="contact" class="block narrow">
+      <div class="appear"><p class="eyebrow">Get in touch</p><h2>Contact.</h2></div>
+      <a class="glass channel appear" id="phone"><span>Call</span><strong></strong></a>
+      <a class="glass channel appear" id="whatsapp"><span>WhatsApp</span><strong></strong></a>
+      <form class="glass appear">
+        <label>Your name<input required name="name" autocomplete="name" placeholder="Your name" maxlength="80" pattern=".*\S.*"></label>
+        <label>Your email<input required type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="180"></label>
+        <label>Your message<textarea required name="message" rows="5" placeholder="Tell me about the opportunity, role or project." maxlength="1500"></textarea></label>
+        <button type="submit" class="talk">Send message</button>
+        <small id="feedback" role="status">Opens your email app.</small>
+      </form>
     </section>
   </main>
-
-  <!-- ==================== FOUNTAIN PEN RIG (Viewport Fixed) ==================== -->
-  <div class="fountain-pen-rig" id="fountainPen" aria-hidden="true">
-    <svg
-      class="fountain-pen-svg"
-      viewBox="0 0 64 220"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <linearGradient id="penBarrel" x1="18" y1="0" x2="46" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0f2373" />
-          <stop offset="35%" stop-color="#294cd1" />
-          <stop offset="65%" stop-color="#1a349c" />
-          <stop offset="100%" stop-color="#0a174f" />
-        </linearGradient>
-        <linearGradient id="penSilver" x1="20" y1="0" x2="44" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#9ca3af" />
-          <stop offset="40%" stop-color="#f3f4f6" />
-          <stop offset="70%" stop-color="#d1d5db" />
-          <stop offset="100%" stop-color="#6b7280" />
-        </linearGradient>
-        <filter id="penShadow" x="-40%" y="-10%" width="180%" height="130%">
-          <feDropShadow dx="6" dy="10" stdDeviation="6" flood-color="#11100e" flood-opacity="0.22" />
-        </filter>
-      </defs>
-
-      <!-- Note: Nib tip is at (32, 218) so CSS transform-origin / offset aligns nib with ink point -->
-      <g filter="url(#penShadow)">
-        <!-- Top finial -->
-        <rect x="26" y="8" width="12" height="10" rx="4" fill="#111827" />
-        <!-- Upper barrel -->
-        <path d="M23 18 H41 L43 128 H21 Z" fill="url(#penBarrel)" />
-        <!-- Pocket clip -->
-        <rect x="30" y="16" width="4" height="58" rx="2" fill="url(#penSilver)" />
-        <circle cx="32" cy="74" r="2.6" fill="url(#penSilver)" />
-        <!-- Center silver ring -->
-        <rect x="20.5" y="124" width="23" height="7" rx="1.5" fill="url(#penSilver)" />
-        <!-- Grip section -->
-        <path d="M22 131 H42 L39 168 H25 Z" fill="#1f2937" />
-        <!-- Collar ring -->
-        <rect x="24" y="168" width="16" height="4" rx="1" fill="url(#penSilver)" />
-        <!-- Nib -->
-        <path
-          d="M26 172 H38 L39 194 L32 218 L25 194 Z"
-          fill="url(#penSilver)"
-          stroke="#4b5563"
-          stroke-width="0.8"
-        />
-        <!-- Nib slit & breather hole -->
-        <line x1="32" y1="194" x2="32" y2="217" stroke="#1f2937" stroke-width="1" />
-        <circle cx="32" cy="192" r="1.8" fill="#1f2937" />
-      </g>
-    </svg>
-  </div>
-
-  <script src="app.js"></script>
+  <footer><a class="logo" href="#home"><img src="assets/mark.svg" width="20" height="22" alt="">AYUSH.V</a><a href="#home">Back to top</a></footer>
+  <dialog aria-labelledby="project-title">
+    <button aria-label="Close project" class="close">×</button>
+    <img alt="" class="project-image">
+    <div class="detail">
+      <p class="eyebrow"></p><h3 id="project-title"></h3>
+      <p class="description"></p>
+      <div class="browse"><button>Previous</button><span></span><button>Next</button></div>
+    </div>
+  </dialog>
 </body>
 </html>
