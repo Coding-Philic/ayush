@@ -1,5 +1,10 @@
 // Ayush Verma portfolio details, academics, projects, and skills.
-const contact = { email: 'ayushmanu9580@gmail.com', phone: '+91 95804 17795' };
+const contact = {
+  email: 'ayushmanu9580@gmail.com',
+  phone: '+91 95804 17795',
+  instagram: 'https://www.instagram.com/ayush0987220?dmpr=MXJqam53OWVpcnd4OQ==',
+  instagramHandle: '@ayush0987220'
+};
 const projects = [
   ['Market Research Study','Consumer Behavior','Primary survey of 120+ local buyers analyzing brand preference, pricing sensitivity and everyday retail buying triggers across consumer categories.'],
   ['SWOT & Brand Audit','Strategic Management','Competitive SWOT evaluation of regional FMCG positioning, identifying distribution gaps, brand recall drivers and practical market expansion opportunities.'],
@@ -358,24 +363,17 @@ const observer=new IntersectionObserver(entries=>{
 },{threshold:.09});
 [...$$('.appear'),swing].forEach(el=>observer.observe(el));
 
-// Contact is deliberately server-free. Populate both links from the same number.
+// Contact channels (Call, WhatsApp, and Instagram).
 const phone=contact.phone.replace(/\D/g,'');
 $('#phone').href='tel:+'+phone;
 $('#whatsapp').href='https://wa.me/'+phone;
+$('#instagram').href=contact.instagram;
 $('#phone').insertAdjacentHTML('afterbegin',icon('M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4c0 5-17 0-18-13q0-3 2-3Z'));
 $('#whatsapp').insertAdjacentHTML('afterbegin',icon('M4 17A10 10 0 1 1 8 21L2 22zM8 8q0 6 8 8l1-2-3-1-1 1-3-3 1-1-2-3z'));
-$$('.channel strong').forEach(el=>el.textContent=contact.phone);
-$('form').onsubmit=e=>{
-  e.preventDefault();
-  const form=e.currentTarget;
-  const data=new FormData(form);
-  const message=data.get('message').trim();
-  if(!message){form.elements.message.focus();$('#feedback').textContent='Please enter a message.';return}
-  const subject=encodeURIComponent('Portfolio enquiry from '+data.get('name').trim());
-  const body=encodeURIComponent(message+'\n\n'+data.get('name')+'\n'+data.get('email'));
-  $('#feedback').textContent='Send the draft in your email app, or write to '+contact.email+'.';
-  location.href='mailto:'+contact.email+'?subject='+subject+'&body='+body;
-};
+$('#instagram').insertAdjacentHTML('afterbegin',icon('M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z'));
+$('#phone strong').textContent=contact.phone;
+$('#whatsapp strong').textContent=contact.phone;
+$('#instagram strong').textContent=contact.instagramHandle;
 
 // Depth-layered floating embers and a short pointer trail.
 const canvas=$('#embers'),ctx=canvas.getContext('2d');
